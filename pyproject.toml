@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ezdf"
+version = "0.1.0"
+description = "Delta Force market bot — refactored, modular, configurable"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "EZDeltaForce contributors"}]
+dependencies = [
+    "PySide6>=6.6",
+    "easyocr>=1.7.2",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "pyautogui>=0.9.54",
+    "keyboard>=0.13.5",
+    "pydantic>=2.5",
+]
+
+[project.scripts]
+ezdf = "ezdf.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
